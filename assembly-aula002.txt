@@ -1,0 +1,28 @@
+#Exemplo em ASSEMBLY -> $T0 = (A + B) - (C + D)
+
+.data
+A: .word 10
+B: .word 5
+c: .word 3
+D: .word 2
+resultado: .word 0
+
+.text
+.globl main
+ 
+main:
+lw $t1,A
+lw $t2,B
+lw $t3,C
+lw $t4,D
+
+# REALIZANDO O CALCULO
+add $t5,$t1,$t2 #A+B --> Salva em T5
+add $t6,$t3,t4  #C+D --> Salva em T6
+sub $t0,$t5,$t6 #T5 - T6
+
+#TRANSFERENCIA DE DADOS (STORE)
+sw $t0, resultado
+
+li $v0, 10
+syscall
